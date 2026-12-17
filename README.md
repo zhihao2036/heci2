@@ -1,66 +1,72 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="HEIC 转换图标">
+  <img src="docs/icon.png" width="128" alt="HEIC Converter icon">
 </p>
 
-<h1 align="center">HEIC 转换</h1>
+<h1 align="center">HEIC Converter</h1>
 
-<p align="center">批量把 iPhone 拍的 HEIC / HEIF 照片转换成 JPG 或 PNG 的 macOS 小工具</p>
+<p align="center">A tiny macOS app that batch-converts iPhone HEIC / HEIF photos to JPG or PNG</p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇️ 下载最新版</b></a> ·
-  macOS 13+ · Apple 芯片 / Intel 通用 · MIT 开源
+  <a href="../../releases/latest"><b>⬇️ Download latest</b></a> ·
+  macOS 13+ · Universal (Apple silicon / Intel) · MIT licensed
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-empty.png" width="49%" alt="拖入图片或文件夹">
-  <img src="docs/screenshot-done.png" width="49%" alt="批量转换完成">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-- 🖱 **拖进来就能转**：支持多选图片和文件夹，自动递归查找其中的 HEIC
-- 📁 **结果就近存放**：在每张图片所在目录下自动新建 `jpg/`（或 `png/`）文件夹
-- 🧾 **保留元数据**：EXIF、GPS、拍摄方向、色彩配置文件都会保留
-- ⚡️ **多核并行**，原图不动；已转换过的文件默认跳过
-- 🪶 **零依赖**：基于系统自带的 ImageIO，Apple 芯片 / Intel 通用
+<p align="center">
+  <img src="docs/screenshot-empty.png" width="49%" alt="Drop images or folders">
+  <img src="docs/screenshot-done.png" width="49%" alt="Batch conversion finished">
+</p>
+
+> The app's interface is currently in Simplified Chinese.
+
+- 🖱 **Drag and drop**: select multiple images and folders; HEIC files inside are found automatically (recursively)
+- 📁 **Output next to the originals**: a `jpg/` (or `png/`) folder is created in each image's own directory
+- 🧾 **Metadata preserved**: EXIF, GPS, orientation and color profiles are kept
+- ⚡️ **Parallel** across all CPU cores; originals are never touched, and files already converted are skipped by default
+- 🪶 **Zero dependencies**: built on the system's ImageIO framework
 
 ```
-相册/IMG_001.heic       →  相册/jpg/IMG_001.jpg
-相册/旅行/IMG_002.heic  →  相册/旅行/jpg/IMG_002.jpg
+Photos/IMG_001.heic         →  Photos/jpg/IMG_001.jpg
+Photos/Trip/IMG_002.heic    →  Photos/Trip/jpg/IMG_002.jpg
 ```
 
-## 下载安装
+## Install
 
-到 [Releases](../../releases) 下载 `HEIC-Converter.zip`，解压后把「HEIC 转换.app」拖进「应用程序」文件夹。
+Download `HEIC-Converter.zip` from [Releases](../../releases), unzip it, and drag **HEIC 转换.app** into your Applications folder.
 
-> 应用未经 Apple 公证，首次打开请在 Finder 中**右键 →「打开」**，或执行：
+> The app is not notarized by Apple. On first launch, **right-click → Open** in Finder, or run:
 > `xattr -dr com.apple.quarantine "/Applications/HEIC 转换.app"`
 
-要求 macOS 13 或更高版本。
+Requires macOS 13 or later.
 
-## 使用
+## Usage
 
-1. 把 HEIC 图片或文件夹拖到窗口里（也可以拖到 Dock 图标上，或按 ⌘O 选择）
-2. 选择输出格式 JPG / PNG，按需调整 JPG 质量
-3. 点击「开始转换」，完成后可点「在 Finder 中显示」
+1. Drop HEIC images or folders onto the window (or onto the Dock icon, or press ⌘O to choose)
+2. Pick the output format (JPG / PNG) and adjust JPG quality if needed
+3. Click **开始转换** (Start). When it's done, click **在 Finder 中显示** (Show in Finder)
 
-## 从源码构建
+## Build from source
 
-需要安装 Xcode 或 Command Line Tools：
-
-```bash
-./build.sh          # 生成 build/HEIC 转换.app
-```
-
-## 命令行版
-
-仓库里还附带一个 Python 命令行脚本 `heic2.py`（macOS 上使用自带的 `sips`，其他平台需 `pip install pillow-heif`）：
+Requires Xcode or the Command Line Tools:
 
 ```bash
-python3 heic2.py ~/Pictures/iphone                # 转成 jpg，输出到源文件旁边
-python3 heic2.py ~/Pictures -r -f png -o ./out    # 递归、转 png、输出到 ./out
+./build.sh          # produces build/HEIC 转换.app
 ```
 
-运行 `python3 heic2.py -h` 查看全部参数。
+## Command-line version
 
-## 许可证
+The repo also includes a Python CLI, `heic2.py`. It uses `pillow-heif` if installed (`pip install pillow-heif`, works on any platform), otherwise falls back to the built-in `sips` on macOS:
+
+```bash
+python3 heic2.py ~/Pictures/iphone                # convert to jpg, written next to the originals
+python3 heic2.py ~/Pictures -r -f png -o ./out    # recursive, png, output to ./out
+```
+
+Run `python3 heic2.py -h` for all options.
+
+## License
 
 [MIT](LICENSE)
