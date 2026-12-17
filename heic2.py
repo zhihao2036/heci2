@@ -21,6 +21,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -100,7 +101,7 @@ def pick_backend(name: str):
         b = factory()
         if b:
             return b
-    sys.exit("没有可用的转换后端：请运行 `pip install pillow-heif`（macOS 上也可直接使用 sips）。")
+    raise RuntimeError("没有可用的转换后端：请运行 `pip install pillow-heif`（macOS 上也可直接使用 sips）。")
 
 
 # ---------------------------------------------------------------- 文件收集
@@ -148,6 +149,27 @@ def target_path(src: Path, root: Path, out_dir: Path | None, fmt: str, subdir: b
     return (out_dir / src.relative_to(root)).with_suffix("." + fmt)
 
 
+def convert_file(convert, src: Path, dst: Path, fmt: str, quality: int,
+                 overwrite: bool = False, delete_source: bool = False) -> tuple[str, Exception | None]:
+    """转换单个文件，返回 ("ok" | "skip" | "fail", 错误)。先写临时文件再改名，避免留下半截文件。"""
+    if dst.exists() and not overwrite:
+        return "skip", None
+    tmp = dst.with_name(f".{dst.stem}.{os.getpid()}.{threading.get_ident()}.part{dst.suffix}")
+    try:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        convert(src, tmp, fmt, quality)
+        os.replace(tmp, dst)
+        if delete_source:
+            src.unlink()
+        return "ok", None
+    except Exception as e:  # noqa: BLE001
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        return "fail", e
+
+
 # ---------------------------------------------------------------- 主流程
 def main() -> int:
     ap = argparse.ArgumentParser(description="批量将 HEIC/HEIF 转换为 JPG 或 PNG")
@@ -169,7 +191,10 @@ def main() -> int:
     if not 1 <= args.quality <= 100:
         ap.error("--quality 必须在 1-100 之间")
 
-    backend_name, convert = pick_backend(args.backend)
+    try:
+        backend_name, convert = pick_backend(args.backend)
+    except RuntimeError as e:
+        sys.exit(str(e))
     out_dir = Path(args.output).expanduser() if args.output else None
     files = collect(args.inputs, args.recursive)
     if not files:
@@ -182,19 +207,9 @@ def main() -> int:
 
     def job(src: Path, root: Path):
         dst = target_path(src, root, out_dir, args.format, args.subdir)
-        if dst.exists() and not args.overwrite:
-            return "skip", src, dst, None
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        tmp = dst.with_name(dst.stem + ".part" + dst.suffix)
-        try:
-            convert(src, tmp, args.format, args.quality)
-            tmp.replace(dst)
-            if args.delete_source:
-                src.unlink()
-            return "ok", src, dst, None
-        except Exception as e:  # noqa: BLE001
-            tmp.unlink(missing_ok=True)
-            return "fail", src, dst, e
+        status, err = convert_file(convert, src, dst, args.format, args.quality,
+                                   args.overwrite, args.delete_source)
+        return status, src, dst, err
 
     total = len(files)
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:

@@ -4,11 +4,11 @@
 
 <h1 align="center">HEIC 转换</h1>
 
-<p align="center">批量把 iPhone 拍的 HEIC / HEIF 照片转换成 JPG 或 PNG 的 macOS 小工具</p>
+<p align="center">批量把 iPhone 拍的 HEIC / HEIF 照片转换成 JPG 或 PNG 的桌面小工具</p>
 
 <p align="center">
   <a href="../../releases/latest"><b>⬇️ 下载最新版</b></a> ·
-  macOS 13+ · Apple 芯片 / Intel 通用 · MIT 开源
+  macOS · Windows · Linux · MIT 开源
 </p>
 
 <p align="center">
@@ -24,7 +24,8 @@
 - 📁 **结果就近存放**：在每张图片所在目录下自动新建 `jpg/`（或 `png/`）文件夹
 - 🧾 **保留元数据**：EXIF、GPS、拍摄方向、色彩配置文件都会保留
 - ⚡️ **多核并行**，原图不动；已转换过的文件默认跳过
-- 🪶 **零依赖**：基于系统自带的 ImageIO，Apple 芯片 / Intel 通用
+- 🪶 **Mac 原生**：macOS 版基于 SwiftUI + 系统 ImageIO，零依赖
+- 🪟 **Windows / Linux 也能用**：功能一致的跨平台版本，单个可执行文件，双击即用
 
 ```
 相册/IMG_001.heic       →  相册/jpg/IMG_001.jpg
@@ -33,12 +34,17 @@
 
 ## 下载安装
 
-到 [Releases](../../releases) 下载 `HEIC-Converter.zip`，解压后把「HEIC 转换.app」拖进「应用程序」文件夹。
+到 [Releases](../../releases/latest) 下载对应系统的文件：
 
-> 应用未经 Apple 公证，首次打开请在 Finder 中**右键 →「打开」**，或执行：
-> `xattr -dr com.apple.quarantine "/Applications/HEIC 转换.app"`
+| 系统 | 文件 | 用法 |
+|---|---|---|
+| macOS 13+（Apple 芯片 / Intel） | `HEIC-Converter-macOS.zip` | 解压后把「HEIC 转换.app」拖进「应用程序」 |
+| Windows 10 / 11（x64） | `HEIC-Converter-Windows-x64.exe` | 双击运行，无需安装 |
+| Linux（x64） | `HEIC-Converter-Linux-x64.tar.gz` | `tar xzf HEIC-Converter-Linux-x64.tar.gz && ./HEIC-Converter` |
 
-要求 macOS 13 或更高版本。
+> 各版本都没有代码签名，首次打开时系统可能会拦一下：
+> - **macOS**：右键 App →「打开」，或执行 `xattr -dr com.apple.quarantine "/Applications/HEIC 转换.app"`
+> - **Windows**：如果弹出 SmartScreen，点「更多信息 → 仍要运行」
 
 ## 使用
 
@@ -48,11 +54,20 @@
 
 ## 从源码构建
 
-需要安装 Xcode 或 Command Line Tools：
+**macOS App**（需要 Xcode 或 Command Line Tools）：
 
 ```bash
 ./build.sh          # 生成 build/HEIC 转换.app
 ```
+
+**Windows / Linux 版**（需要带 Tkinter 的 Python 3.8+，macOS 上也能运行）：
+
+```bash
+pip install pillow-heif tkinterdnd2   # tkinterdnd2 可选，用于拖放
+python heic2_gui.py
+```
+
+Debian / Ubuntu 上可能需要先 `sudo apt install python3-tk`。推送 `v*` 标签后，GitHub Actions 会自动打包三个平台并发布 Release。
 
 ## 命令行版（macOS / Linux / Windows）
 

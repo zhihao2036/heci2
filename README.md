@@ -4,11 +4,11 @@
 
 <h1 align="center">HEIC Converter</h1>
 
-<p align="center">A tiny macOS app that batch-converts iPhone HEIC / HEIF photos to JPG or PNG</p>
+<p align="center">A tiny desktop app that batch-converts iPhone HEIC / HEIF photos to JPG or PNG</p>
 
 <p align="center">
   <a href="../../releases/latest"><b>⬇️ Download latest</b></a> ·
-  macOS 13+ · Universal (Apple silicon / Intel) · MIT licensed
+  macOS · Windows · Linux · MIT licensed
 </p>
 
 <p align="center">
@@ -26,7 +26,8 @@
 - 📁 **Output next to the originals**: a `jpg/` (or `png/`) folder is created in each image's own directory
 - 🧾 **Metadata preserved**: EXIF, GPS, orientation and color profiles are kept
 - ⚡️ **Parallel** across all CPU cores; originals are never touched, and files already converted are skipped by default
-- 🪶 **Zero dependencies**: built on the system's ImageIO framework
+- 🪶 **Native on Mac**: the macOS app is built with SwiftUI + ImageIO, no dependencies
+- 🪟 **Windows / Linux too**: a cross-platform version with the same features, as a single executable
 
 ```
 Photos/IMG_001.heic         →  Photos/jpg/IMG_001.jpg
@@ -35,12 +36,17 @@ Photos/Trip/IMG_002.heic    →  Photos/Trip/jpg/IMG_002.jpg
 
 ## Install
 
-Download `HEIC-Converter.zip` from [Releases](../../releases), unzip it, and drag **HEIC 转换.app** into your Applications folder.
+Grab the file for your system from [Releases](../../releases/latest):
 
-> The app is not notarized by Apple. On first launch, **right-click → Open** in Finder, or run:
-> `xattr -dr com.apple.quarantine "/Applications/HEIC 转换.app"`
+| System | File | How |
+|---|---|---|
+| macOS 13+ (Apple silicon / Intel) | `HEIC-Converter-macOS.zip` | Unzip and drag **HEIC 转换.app** into Applications |
+| Windows 10 / 11 (x64) | `HEIC-Converter-Windows-x64.exe` | Double-click to run, no install needed |
+| Linux (x64) | `HEIC-Converter-Linux-x64.tar.gz` | `tar xzf HEIC-Converter-Linux-x64.tar.gz && ./HEIC-Converter` |
 
-Requires macOS 13 or later.
+> None of the builds are code-signed, so the OS may warn on first launch:
+> - **macOS**: right-click the app → **Open**, or run `xattr -dr com.apple.quarantine "/Applications/HEIC 转换.app"`
+> - **Windows**: if SmartScreen appears, click **More info → Run anyway**
 
 ## Usage
 
@@ -50,11 +56,20 @@ Requires macOS 13 or later.
 
 ## Build from source
 
-Requires Xcode or the Command Line Tools:
+**macOS app** (requires Xcode or the Command Line Tools):
 
 ```bash
 ./build.sh          # produces build/HEIC 转换.app
 ```
+
+**Windows / Linux version** (Python 3.8+ with Tkinter; also runs on macOS):
+
+```bash
+pip install pillow-heif tkinterdnd2   # tkinterdnd2 is optional, enables drag & drop
+python heic2_gui.py
+```
+
+On Debian / Ubuntu you may need `sudo apt install python3-tk` first. Pushing a `v*` tag makes GitHub Actions build all three platforms and publish a release.
 
 ## Command-line version (macOS / Linux / Windows)
 
