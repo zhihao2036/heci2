@@ -308,15 +308,19 @@ struct ContentView: View {
 
     private var options: some View {
         HStack(spacing: 18) {
-            Picker("格式", selection: $m.format) {
-                ForEach(OutFormat.allCases) { Text($0.label).tag($0) }
+            HStack(spacing: 6) {
+                Text("格式").fixedSize()
+                Picker("格式", selection: $m.format) {
+                    ForEach(OutFormat.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(width: 110)
             }
-            .pickerStyle(.segmented)
-            .frame(width: 140)
 
             if m.format == .jpg {
                 HStack(spacing: 6) {
-                    Text("质量")
+                    Text("质量").fixedSize()
                     Slider(value: $m.quality, in: 0.5...1.0).frame(width: 110)
                     Text("\(Int((m.quality * 100).rounded()))").monospacedDigit().frame(width: 28, alignment: .trailing)
                 }
@@ -348,6 +352,7 @@ struct ContentView: View {
                 Text(m.isRunning ? "转换中…" : "开始转换").frame(minWidth: 80)
             }
             .keyboardShortcut(.defaultAction)
+            .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .disabled(m.items.isEmpty || m.isRunning || m.isScanning)
         }

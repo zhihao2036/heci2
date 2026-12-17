@@ -1,6 +1,20 @@
-# HEIC 转换
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="HEIC 转换图标">
+</p>
 
-批量把 iPhone 拍的 HEIC / HEIF 照片转换成 JPG 或 PNG 的 macOS 小工具。
+<h1 align="center">HEIC 转换</h1>
+
+<p align="center">批量把 iPhone 拍的 HEIC / HEIF 照片转换成 JPG 或 PNG 的 macOS 小工具</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>⬇️ 下载最新版</b></a> ·
+  macOS 13+ · Apple 芯片 / Intel 通用 · MIT 开源
+</p>
+
+<p align="center">
+  <img src="docs/screenshot-empty.png" width="49%" alt="拖入图片或文件夹">
+  <img src="docs/screenshot-done.png" width="49%" alt="批量转换完成">
+</p>
 
 - 🖱 **拖进来就能转**：支持多选图片和文件夹，自动递归查找其中的 HEIC
 - 📁 **结果就近存放**：在每张图片所在目录下自动新建 `jpg/`（或 `png/`）文件夹
