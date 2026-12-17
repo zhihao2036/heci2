@@ -29,5 +29,7 @@ iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 cp app/Info.plist "$APP/Contents/Info.plist"
 codesign --force --sign - "$APP" >/dev/null
 rm -rf "$TMP"
+# 不让系统把 build/ 里的副本登记成应用，避免启动台里出现两个
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$APP" 2>/dev/null || true
 
 echo "✅ 已生成：$APP"
