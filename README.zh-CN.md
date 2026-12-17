@@ -54,14 +54,35 @@
 ./build.sh          # 生成 build/HEIC 转换.app
 ```
 
-## 命令行版
+## 命令行版（macOS / Linux / Windows）
 
-仓库里还附带一个 Python 命令行脚本 `heic2.py`。装了 `pillow-heif`（`pip install pillow-heif`，跨平台）就用它，否则在 macOS 上使用自带的 `sips`：
+仓库里还附带一个单文件 Python 命令行脚本 `heic2.py`（需要 Python 3.8+）。装了 `pillow-heif` 就用它，否则在 macOS 上使用自带的 `sips`，所以在 Mac 上不用额外安装任何东西。
+
+**Linux / Windows**：先安装依赖
+
+```bash
+pip install pillow-heif
+```
+
+示例：
 
 ```bash
 python3 heic2.py ~/Pictures/iphone                # 转成 jpg，输出到源文件旁边
-python3 heic2.py ~/Pictures -r -f png -o ./out    # 递归、转 png、输出到 ./out
+python3 heic2.py ~/Pictures -r -s                 # 递归，在每张图所在目录新建 jpg/ 存放（与 App 一致）
+python3 heic2.py ~/Pictures -r -f png -o ./out    # 递归、转 png、输出到 ./out（保留子目录结构）
+python heic2.py "D:\照片\*.heic" -s               # Windows：cmd / PowerShell 里也能用通配符
 ```
+
+| 参数 | 作用 |
+|---|---|
+| `-f jpg\|png` | 输出格式，默认 jpg |
+| `-s, --subdir` | 在每张图所在目录新建 `jpg/`（或 `png/`）文件夹存放结果 |
+| `-o DIR` | 统一输出到指定目录（不能和 `-s` 同时用） |
+| `-r` | 包含子文件夹 |
+| `-q 1-100` | JPG 质量，默认 92 |
+| `-j N` | 并行任务数，默认等于 CPU 核数 |
+| `--overwrite` | 覆盖已有文件，默认跳过 |
+| `--delete-source` | 转换成功后删除原 HEIC 文件，请慎用 |
 
 运行 `python3 heic2.py -h` 查看全部参数。
 

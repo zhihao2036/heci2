@@ -56,14 +56,35 @@ Requires Xcode or the Command Line Tools:
 ./build.sh          # produces build/HEIC 转换.app
 ```
 
-## Command-line version
+## Command-line version (macOS / Linux / Windows)
 
-The repo also includes a Python CLI, `heic2.py`. It uses `pillow-heif` if installed (`pip install pillow-heif`, works on any platform), otherwise falls back to the built-in `sips` on macOS:
+The repo also includes a single-file Python CLI, `heic2.py` (Python 3.8+). It uses `pillow-heif` if installed, otherwise falls back to the built-in `sips` on macOS, so on a Mac it works with no extra install.
+
+**Linux / Windows**: install the dependency first
+
+```bash
+pip install pillow-heif
+```
+
+Examples:
 
 ```bash
 python3 heic2.py ~/Pictures/iphone                # convert to jpg, written next to the originals
-python3 heic2.py ~/Pictures -r -f png -o ./out    # recursive, png, output to ./out
+python3 heic2.py ~/Pictures -r -s                 # recursive; put results in a jpg/ folder beside each image (same as the app)
+python3 heic2.py ~/Pictures -r -f png -o ./out    # recursive, png, output to ./out (subfolder structure kept)
+python heic2.py "D:\Photos\*.heic" -s             # Windows: wildcards work even in cmd / PowerShell
 ```
+
+| Option | Description |
+|---|---|
+| `-f jpg\|png` | Output format (default jpg) |
+| `-s, --subdir` | Create a `jpg/` (or `png/`) folder in each image's directory |
+| `-o DIR` | Write everything to DIR instead (cannot be combined with `-s`) |
+| `-r` | Include subfolders |
+| `-q 1-100` | JPG quality (default 92) |
+| `-j N` | Parallel jobs (default: CPU cores) |
+| `--overwrite` | Overwrite existing output (skipped by default) |
+| `--delete-source` | Delete the HEIC after a successful conversion (use with care) |
 
 Run `python3 heic2.py -h` for all options.
 
